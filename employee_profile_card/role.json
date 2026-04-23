@@ -1,0 +1,24 @@
+{
+    "_version": "3.2.0",
+    "identification": {
+        "id": "comp.role",
+        "title": "Competency Role",
+        "entityType": "role"
+    },
+    "payload": {
+        "apps":[
+            {
+                "id": "competency_cards.app"
+            },
+            {
+                "id": "assessments-card.app"
+            },
+            {
+                "id": "competency-status-card.app"
+            },
+            {
+                "id": "assessment-detail-card.app"
+            }
+        ]
+    }
+}

@@ -1,0 +1,56 @@
+{
+	"sap.package": {
+		"id": "ns.competency_cards",
+		"packageVersion": {
+			"version": "1.7.3",
+			"upgradeNotification": "all"
+		},
+		"i18n": "i18n/i18n.properties",
+		"icon": "sap-icon://accept",
+		"title": "Cards for the competency matrix ",
+		"subTitle": "",
+		"shortTitle": "",
+		"info": "",
+		"description": "",
+		"tags": {
+			"keywords": [
+			]
+        },
+        "vendor": {
+            "id": "",
+            "name": "",
+            "url": ""
+        },
+		"products": "",
+		"categories": "",
+		"scope": "external",
+		"license": {
+			"text": "",
+			"url": ""
+		},
+		"homepage": {
+			"text": "",
+			"url": ""
+		},
+		"support": {
+			"url": ""
+		},
+		"contents": [
+			"__BUILD__"
+		],
+		"documentation": {
+			"url": ""
+		},
+		"consumption": [],
+		"dependencies": {
+			"products": [],
+			"services": []
+		},
+		"destinations": [
+			{
+				"name": "comp_mat_card",
+				"label": "Competency Matrix Card Destination"
+			}
+		]
+	}
+}

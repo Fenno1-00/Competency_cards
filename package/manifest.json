@@ -1,0 +1,634 @@
+{
+	"sap.package": {
+		"id": "ns.competency_cards",
+		"packageVersion": {
+			"version": "1.7.3",
+			"upgradeNotification": "all"
+		},
+		"i18n": "i18n/i18n.properties",
+		"icon": "sap-icon://accept",
+		"title": "Cards for the competency matrix ",
+		"subTitle": "",
+		"shortTitle": "",
+		"info": "",
+		"description": "",
+		"tags": {
+			"keywords": []
+		},
+		"vendor": {
+			"id": "",
+			"name": "",
+			"url": ""
+		},
+		"products": "",
+		"categories": "",
+		"scope": "external",
+		"license": {
+			"text": "",
+			"url": ""
+		},
+		"homepage": {
+			"text": "",
+			"url": ""
+		},
+		"support": {
+			"url": ""
+		},
+		"contents": [
+			{
+				"manifest": {
+					"_version": "1.27.0",
+					"_generator": "cpkg-project-template",
+					"sap.artifact": {
+						"id": "competency_cards",
+						"type": "card",
+						"title": "{{CARD_TITLE}}",
+						"subTitle": "{{CARD_SUBTITLE}}",
+						"i18n": "i18n/i18n.properties",
+						"artifactVersion": {
+							"version": "1.0.0"
+						}
+					}
+				},
+				"baseURL": "artifacts/Competency-card"
+			},
+			{
+				"manifest": {
+					"_version": "1.27.0",
+					"_generator": "cpkg-project-template",
+					"sap.artifact": {
+						"id": "assessments-card",
+						"type": "card",
+						"title": "{{CARD_TITLE}}",
+						"subTitle": "{{CARD_SUBTITLE}}",
+						"i18n": "i18n/i18n.properties",
+						"artifactVersion": {
+							"version": "1.0.2"
+						}
+					}
+				},
+				"baseURL": "artifacts/assessments-card"
+			},
+			{
+				"manifest": {
+					"_version": "1.27.0",
+					"_generator": "cpkg-project-template",
+					"sap.artifact": {
+						"id": "competency-status-card",
+						"type": "card",
+						"title": "{{CARD_TITLE}}",
+						"subTitle": "{{CARD_SUBTITLE}}",
+						"i18n": "i18n/i18n.properties",
+						"artifactVersion": {
+							"version": "1.0.1"
+						}
+					}
+				},
+				"baseURL": "artifacts/competency-status-card"
+			},
+			{
+				"manifest": {
+					"_version": "1.27.0",
+					"_generator": "cpkg-project-template",
+					"sap.artifact": {
+						"id": "assessment-detail-card",
+						"type": "card",
+						"title": "{{CARD_TITLE}}",
+						"subTitle": "{{CARD_SUBTITLE}}",
+						"i18n": "i18n/i18n.properties",
+						"artifactVersion": {
+							"version": "1.0.0"
+						}
+					}
+				},
+				"baseURL": "artifacts/assessment-detail-card"
+			}
+		],
+		"documentation": {
+			"url": ""
+		},
+		"consumption": [],
+		"dependencies": {
+			"products": [],
+			"services": []
+		},
+		"destinations": [
+			{
+				"name": "comp_mat_card",
+				"label": "Competency Matrix Card Destination"
+			}
+		],
+		"cdmEntities": [
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "comp.role",
+					"title": "Competency Role",
+					"entityType": "role"
+				},
+				"payload": {
+					"apps": [
+						{
+							"id": "competency_cards.app"
+						},
+						{
+							"id": "assessments-card.app"
+						},
+						{
+							"id": "competency-status-card.app"
+						},
+						{
+							"id": "assessment-detail-card.app"
+						}
+					]
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {}
+					}
+				]
+			},
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "competency_cards.app",
+					"title": "{{CARD_TITLE}}",
+					"entityType": "businessapp",
+					"description": "{{description}}"
+				},
+				"payload": {
+					"visualizations": {
+						"competency_cards.viz": {
+							"vizType": "sap.card",
+							"vizConfig": {
+								"sap.app": {
+									"id": "competency_cards",
+									"type": "card",
+									"title": "{{CARD_TITLE}}",
+									"subTitle": "{{CARD_SUBTITLE}}",
+									"applicationVersion": {
+										"version": "1.0.0"
+									},
+									"i18n": "i18n/i18n.properties"
+								},
+								"sap.ui": {
+									"technology": "UI5"
+								},
+								"sap.card": {
+									"type": "Object",
+									"configuration": {
+										"destinations": {
+											"comp_mat_card": {
+												"name": "comp_mat_card",
+												"defaultUrl": "https://flexso-extensions-dev-cmtrx-v3-cmtrx-srv.cfapps.eu10.hana.ondemand.com"
+											}
+										}
+									},
+									"data": {
+										"request": {
+											"url": "{{destinations.comp_mat_card}}/icv/employees/me",
+											"method": "GET",
+											"headers": {
+												"Accept": "application/json"
+											}
+										}
+									},
+									"header": {
+										"title": "{{CARD_TITLE}}",
+										"subtitle": "{{CARD_SUBTITLE}}",
+										"icon": {
+											"src": "sap-icon://person-placeholder",
+											"shape": "Circle"
+										},
+										"status": {
+											"text": "{relationToCurrentUser}"
+										}
+									},
+									"content": {
+										"groups": [
+											{
+												"title": "{{GROUP_PERSONAL}}",
+												"items": [
+													{
+														"label": "{{LABEL_FULLNAME}}",
+														"value": "{defaultFullName}"
+													},
+													{
+														"label": "{{LABEL_EMAIL}}",
+														"value": "{email}"
+													},
+													{
+														"label": "{{LABEL_USERID}}",
+														"value": "{userId}"
+													},
+													{
+														"label": "{{LABEL_COUNTRY}}",
+														"value": "{country}"
+													}
+												]
+											},
+											{
+												"title": "{{GROUP_ORGANISATION}}",
+												"items": [
+													{
+														"label": "{{LABEL_JOBROLE}}",
+														"value": "{jobCode}"
+													},
+													{
+														"label": "{{LABEL_DEPARTMENT}}",
+														"value": "{department}"
+													},
+													{
+														"label": "{{LABEL_DIVISION}}",
+														"value": "{division}"
+													},
+													{
+														"label": "{{LABEL_LOCATION}}",
+														"value": "{location}"
+													},
+													{
+														"label": "{{LABEL_FUNCTION}}",
+														"value": "{function}"
+													}
+												]
+											},
+											{
+												"title": "{{GROUP_MANAGER}}",
+												"items": [
+													{
+														"label": "{{LABEL_MANAGER}}",
+														"value": "{manager/defaultFullName}"
+													},
+													{
+														"label": "{{LABEL_TEAM_SIZE}}",
+														"value": "{teamMembersSize}"
+													}
+												]
+											}
+										]
+									}
+								}
+							},
+							"vizResources": {
+								"artifactId": "competency_cards"
+							}
+						}
+					}
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {
+							"CARD_TITLE": "Employee Profile",
+							"CARD_SUBTITLE": "User Details",
+							"GROUP_PERSONAL": "Personal Information",
+							"GROUP_ORGANISATION": "Organisation",
+							"GROUP_MANAGER": "Team",
+							"LABEL_FULLNAME": "Full Name",
+							"LABEL_EMAIL": "Email",
+							"LABEL_USERID": "User ID",
+							"LABEL_COUNTRY": "Country",
+							"LABEL_JOBROLE": "Job Role",
+							"LABEL_DEPARTMENT": "Department",
+							"LABEL_DIVISION": "Division",
+							"LABEL_LOCATION": "Location",
+							"LABEL_FUNCTION": "Function",
+							"LABEL_MANAGER": "Manager",
+							"LABEL_TEAM_SIZE": "Team Members"
+						}
+					}
+				]
+			},
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "assessments-card.app",
+					"title": "{{CARD_TITLE}}",
+					"entityType": "businessapp",
+					"description": "{{description}}"
+				},
+				"payload": {
+					"visualizations": {
+						"assessments-card.viz": {
+							"vizType": "sap.card",
+							"vizConfig": {
+								"sap.app": {
+									"id": "assessments-card",
+									"type": "card",
+									"title": "{{CARD_TITLE}}",
+									"subTitle": "{{CARD_SUBTITLE}}",
+									"applicationVersion": {
+										"version": "1.0.2"
+									},
+									"i18n": "i18n/i18n.properties"
+								},
+								"sap.ui": {
+									"technology": "UI5"
+								},
+								"sap.card": {
+									"type": "Analytical",
+									"extension": "./CardExtension",
+									"configuration": {
+										"destinations": {
+											"comp_mat_card": {
+												"name": "comp_mat_card",
+												"defaultUrl": "https://flexso-extensions-dev-cmtrx-v3-cmtrx-srv.cfapps.eu10.hana.ondemand.com"
+											}
+										}
+									},
+									"data": {
+										"extension": {
+											"method": "getData"
+										}
+									},
+									"header": {
+										"title": "{{CARD_TITLE}}",
+										"subtitle": "{defaultFullName}"
+									},
+									"content": {
+										"chartType": "Donut",
+										"popover": {
+											"active": true
+										},
+										"legend": {
+											"visible": true,
+											"position": "Right",
+											"alignment": "Center"
+										},
+										"plotArea": {
+											"dataLabel": {
+												"visible": true,
+												"hideWhenOverlap": true
+											}
+										},
+										"chartProperties": {
+											"plotArea": {
+												"colorPalette": [
+													"#107E3E",
+													"#E9730C",
+													"#BB0000"
+												]
+											},
+											"interaction": {
+												"selectability": {
+													"mode": "SINGLE"
+												}
+											}
+										},
+										"title": {
+											"text": "{{CHART_TITLE}}",
+											"visible": true,
+											"alignment": "Left"
+										},
+										"data": {
+											"path": "/gapSummary"
+										},
+										"dimensions": [
+											{
+												"name": "Gap Status",
+												"value": "{label}"
+											}
+										],
+										"measures": [
+											{
+												"name": "Count",
+												"value": "{count}"
+											}
+										],
+										"feeds": [
+											{
+												"uid": "color",
+												"type": "Dimension",
+												"values": [
+													"Gap Status"
+												]
+											},
+											{
+												"uid": "size",
+												"type": "Measure",
+												"values": [
+													"Count"
+												]
+											}
+										]
+									}
+								}
+							},
+							"vizResources": {
+								"artifactId": "assessments-card"
+							}
+						}
+					}
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {
+							"CARD_TITLE": "Assessment Overview",
+							"CARD_SUBTITLE": "Competency & Certificate Status",
+							"CHART_TITLE": "Competency Gap Distribution"
+						}
+					}
+				]
+			},
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "competency-status-card.app",
+					"title": "{{CARD_TITLE}}",
+					"entityType": "businessapp",
+					"description": "{{description}}"
+				},
+				"payload": {
+					"visualizations": {
+						"competency-status-card.viz": {
+							"vizType": "sap.card",
+							"vizConfig": {
+								"sap.app": {
+									"id": "competency-status-card",
+									"type": "card",
+									"title": "{{CARD_TITLE}}",
+									"subTitle": "{{CARD_SUBTITLE}}",
+									"applicationVersion": {
+										"version": "1.0.1"
+									},
+									"i18n": "i18n/i18n.properties"
+								},
+								"sap.ui": {
+									"technology": "UI5"
+								},
+								"sap.card": {
+									"type": "List",
+									"extension": "./CardExtension",
+									"configuration": {
+										"destinations": {
+											"comp_mat_card": {
+												"name": "comp_mat_card",
+												"defaultUrl": "https://flexso-extensions-dev-cmtrx-v3-cmtrx-srv.cfapps.eu10.hana.ondemand.com"
+											}
+										}
+									},
+									"data": {
+										"extension": {
+											"method": "getData"
+										}
+									},
+									"header": {
+										"title": "{{CARD_TITLE}}",
+										"subtitle": "{defaultFullName}",
+										"status": {
+											"text": "{statusText}"
+										}
+									},
+									"content": {
+										"data": {
+											"path": "/items"
+										},
+										"item": {
+											"title": "{title}",
+											"description": "{description}",
+											"highlight": "{highlight}",
+											"info": {
+												"value": "{infoText}",
+												"state": "Error"
+											}
+										}
+									}
+								}
+							},
+							"vizResources": {
+								"artifactId": "competency-status-card"
+							}
+						}
+					}
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {
+							"CARD_TITLE": "Competency Status",
+							"CARD_SUBTITLE": "Expiring Certifications & Critical Gaps"
+						}
+					}
+				]
+			},
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "assessment-detail-card.app",
+					"title": "{{CARD_TITLE}}",
+					"entityType": "businessapp",
+					"description": "{{description}}"
+				},
+				"payload": {
+					"visualizations": {
+						"assessment-detail-card.viz": {
+							"vizType": "sap.card",
+							"vizConfig": {
+								"sap.app": {
+									"id": "assessment-detail-card",
+									"type": "card",
+									"title": "{{CARD_TITLE}}",
+									"subTitle": "{{CARD_SUBTITLE}}",
+									"applicationVersion": {
+										"version": "1.0.0"
+									},
+									"i18n": "i18n/i18n.properties"
+								},
+								"sap.ui": {
+									"technology": "UI5"
+								},
+								"sap.card": {
+									"type": "Table",
+									"configuration": {
+										"destinations": {
+											"comp_mat_card": {
+												"name": "comp_mat_card",
+												"defaultUrl": "https://flexso-extensions-dev-cmtrx-v3-cmtrx-srv.cfapps.eu10.hana.ondemand.com"
+											}
+										}
+									},
+									"data": {
+										"request": {
+											"url": "{{destinations.comp_mat_card}}/icv/employees/me"
+										}
+									},
+									"header": {
+										"title": "{{CARD_TITLE}}",
+										"subtitle": "{defaultFullName}"
+									},
+									"content": {
+										"data": {
+											"path": "/assessments"
+										},
+										"row": {
+											"columns": [
+												{
+													"title": "{{COL_COMPETENCE}}",
+													"value": "{competence/externalName}",
+													"width": "20%"
+												},
+												{
+													"title": "{{COL_TYPE}}",
+													"value": "{status/type}",
+													"width": "10%"
+												},
+												{
+													"title": "{{COL_CURRENT_STATUS}}",
+													"value": "{status/statusName}",
+													"state": "{= ${status/iconColor} === 'red' ? 'Error' : ${status/iconColor} === 'orange' ? 'Warning' : ${status/iconColor} === 'green' ? 'Success' : 'None'}",
+													"width": "15%"
+												},
+												{
+													"title": "{{COL_TARGET_STATUS}}",
+													"value": "{targetStatus/statusName}",
+													"width": "15%"
+												},
+												{
+													"title": "{{COL_VALID_UNTIL}}",
+													"value": "{= ${validUntil} ? ${validUntil}.slice(0,10) : '—'}",
+													"width": "12%"
+												},
+												{
+													"title": "{{COL_GAP}}",
+													"value": "{gap}",
+													"state": "{= ${gap} >= 0 ? 'Success' : ${gap} === -1 ? 'Warning' : 'Error'}",
+													"width": "8%"
+												},
+												{
+													"title": "{{COL_COMMENT}}",
+													"value": "{= ${comment} ? ${comment} : '—'}",
+													"width": "20%"
+												}
+											]
+										}
+									}
+								}
+							},
+							"vizResources": {
+								"artifactId": "assessment-detail-card"
+							}
+						}
+					}
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {
+							"CARD_TITLE": "Assessment Details",
+							"CARD_SUBTITLE": "All Assessments per Competency",
+							"COL_COMPETENCE": "Competency",
+							"COL_TYPE": "Type",
+							"COL_CURRENT_STATUS": "Current Status",
+							"COL_TARGET_STATUS": "Target Status",
+							"COL_VALID_UNTIL": "Valid Until",
+							"COL_GAP": "Gap",
+							"COL_COMMENT": "Comment"
+						}
+					}
+				]
+			}
+		]
+	}
+}

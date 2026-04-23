@@ -1,0 +1,42 @@
+{
+    "Competency-role":{
+        "type": "role",
+        "src": {
+            "from": "./employee_profile_card",
+            "content": "role.json"
+        }
+    },
+
+    "Competency-card":{
+        "type": "card",
+        "src": {
+            "from": "./employee_profile_card",
+            "manifest": "manifest.json"
+        }
+    },
+    "assessments-card":{
+        "type": "card",
+        "src": {
+            "from": "./assessments_card",
+            "manifest": "manifest.json",
+            "files": ["CardExtension.js"]
+        }
+    },
+    "competency-status-card":{
+        "type": "card",
+        "src": {
+            "from": "./competency_status_card",
+            "manifest": "manifest.json",
+            "files": ["CardExtension.js"]
+        }
+    },
+    "assessment-detail-card":{
+        "type": "card",
+        "src": {
+            "from": "./assessment_detail_card",
+            "manifest": "manifest.json"
+        }
+    }
+            
+
+}
