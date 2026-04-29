@@ -1,0 +1,13 @@
+{
+	"_version": "1.27.0",
+	"_generator": "cpkg-project-template",
+	"sap.artifact": {
+		"id": "assessments-filter-card",
+		"type": "card",
+		"title": "Sample of Card with Filters",
+		"subTitle": "Using filters in cards",
+		"artifactVersion": {
+			"version": "1.0.0"
+		}
+	}
+}

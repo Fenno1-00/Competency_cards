@@ -13,11 +13,36 @@
             {
                 "id": "assessments-card.app"
             },
-            {
-                "id": "competency-status-card.app"
-            },
+         
             {
                 "id": "assessment-detail-card.app"
+            },
+            {
+                "id": "competency-assessments-card.app"
+            },
+            {
+                "id": "certification-assessments-card.app"
+            },
+            {
+                "id": "aggregated-score-card.app"
+            },
+            {
+                "id": "certifications-list-card.app"
+            },
+            {
+                "id": "competencies-list-card.app"
+            },
+            {
+                "id": "profile-summary-card.app"
+            },
+            {
+                "id": "expiring-soon-card.app"
+            },
+            {
+                "id": "all-assessments-card.app"
+            },
+            {
+                "id": "c.app"
             }
         ]
     }
